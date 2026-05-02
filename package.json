@@ -1,0 +1,47 @@
+{
+  "name": "agentdao",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "format": "prettier -w \"**/*.{ts,tsx,js,json,sol,md}\"",
+    "test": "hardhat compile && hardhat test && tsc --noEmit && eslint . && pnpm --filter frontend exec next build",
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.cjs --network 0gTestnet",
+    "register-agent": "hardhat run scripts/register-agent.cjs --network 0gTestnet",
+    "test:compute": "tsx scripts/test-compute.ts",
+    "agentdao": "tsx index.ts",
+    "agent:listen": "tsx agents/cli.ts listen",
+    "agent:proposer": "tsx agents/cli.ts proposer",
+    "agent:researcher": "tsx agents/cli.ts researcher",
+    "agent:devil": "tsx agents/cli.ts devil",
+    "agent:treasurer": "tsx agents/cli.ts treasurer",
+    "dev": "pnpm --filter frontend dev",
+    "frontend:build": "pnpm --filter frontend build"
+  },
+  "dependencies": {
+    "@0glabs/0g-ts-sdk": "^0.3.3",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.5",
+    "viem": "^2.21.54"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.16.0",
+    "globals": "^15.13.0",
+    "hardhat": "^2.22.17",
+    "prettier": "^3.4.2",
+    "prettier-plugin-solidity": "^1.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

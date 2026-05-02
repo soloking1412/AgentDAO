@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["agents/**/*.ts", "shared/**/*.ts", "index.ts"],
+  "exclude": ["node_modules", "frontend", "scripts", "hardhat.config.ts"]
+}
